@@ -158,6 +158,20 @@ return {
                     require("ext.tools.markdown").setup()
                 end,
             },
+            {
+                "obsidian-nvim/obsidian.nvim",
+                version = "*",
+                lazy = true,
+                ft = "markdown",
+                cmd = "Obsidian",
+                dependencies = {
+                    "nvim-lua/plenary.nvim",
+                    "nvim-telescope/telescope.nvim",
+                },
+                config = function()
+                    require("ext.tools.obsidian").setup()
+                end,
+            },
             { "christoomey/vim-tmux-navigator" },
 
             -- highlight yank
@@ -618,7 +632,20 @@ return {
                 "coder/claudecode.nvim",
                 config = function()
                     vim.api.nvim_set_hl(0, "ClaudeTermBg", { bg = "#1a1b26", fg = "#a9b1d6", ctermbg = 0, ctermfg = 7 })
+                    local function read_anthropic_key()
+                        local f = io.open(vim.fn.expand("~/.config/anthropic/api_key"), "r")
+                        if not f then
+                            return nil
+                        end
+                        local key = f:read("*l")
+                        f:close()
+                        return key
+                    end
                     require("claudecode").setup({
+                        env = {
+                            ANTHROPIC_API_KEY = read_anthropic_key() or "",
+                            CLAUDE_CONFIG_DIR = vim.fn.expand("~/.claude-api"),
+                        },
                         terminal = {
                             snacks_win_opts = {
                                 wo = {

@@ -74,6 +74,28 @@ return {
             { "<leader>9", "<Cmd>BufferGoto 9<CR>", desc = "Go to Buffer 9" },
             { "<leader>0", "<Cmd>BufferLast<CR>", desc = "Go to Last Buffer" },
 
+            -- Obsidian vault
+            { "<leader>n", group = "Obsidian" },
+            { "<leader>nn", "<cmd>Obsidian new<cr>", desc = "New note" },
+            { "<leader>nq", "<cmd>Obsidian quick_switch<cr>", desc = "Quick switch" },
+            { "<leader>ns", "<cmd>Obsidian search<cr>", desc = "Search vault" },
+            { "<leader>nt", "<cmd>Obsidian today<cr>", desc = "Today's note" },
+            { "<leader>ny", "<cmd>Obsidian yesterday<cr>", desc = "Yesterday's note" },
+            { "<leader>nT", "<cmd>Obsidian tomorrow<cr>", desc = "Tomorrow's note" },
+            { "<leader>nd", "<cmd>Obsidian dailies<cr>", desc = "Daily notes" },
+            { "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Backlinks" },
+            { "<leader>nl", "<cmd>Obsidian links<cr>", desc = "Links in note" },
+            { "<leader>no", "<cmd>Obsidian toc<cr>", desc = "Table of contents" },
+            { "<leader>nr", "<cmd>Obsidian rename<cr>", desc = "Rename note" },
+            { "<leader>np", "<cmd>Obsidian paste_img<cr>", desc = "Paste image" },
+            { "<leader>nc", "<cmd>Obsidian toggle_checkbox<cr>", desc = "Toggle checkbox" },
+            { "<leader>nf", "<cmd>Obsidian follow_link<cr>", desc = "Follow link" },
+            { "<leader>ng", "<cmd>Obsidian tags<cr>", desc = "Tags" },
+            { "<leader>nO", "<cmd>Obsidian open<cr>", desc = "Open in Obsidian app" },
+            { "<leader>nl", ":Obsidian link<cr>", mode = "v", desc = "Link selection" },
+            { "<leader>nN", ":Obsidian link_new<cr>", mode = "v", desc = "Link selection to new note" },
+            { "<leader>ne", ":Obsidian extract_note<cr>", mode = "v", desc = "Extract selection to note" },
+
             -- Markdown
             { "<leader>M", group = "Markdown Render" },
             { "<leader>MS", "<cmd>RenderMarkdown toggle<cr>", desc = "Toggle render" },
